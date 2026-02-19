@@ -1,0 +1,13 @@
+[function]
+name = "echo"
+description = "Returns the input as output"
+
+[capabilities]
+# No special capabilities needed
+
+[build]
+language = "rust"
+entry = "src/lib.rs"
+
+[deploy]
+# platform = "did:plc:your-platform"

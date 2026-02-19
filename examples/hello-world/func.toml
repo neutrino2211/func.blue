@@ -1,0 +1,13 @@
+[function]
+name = "hello-world"
+description = "A minimal func.blue function that returns a greeting"
+
+[capabilities]
+# No special capabilities needed
+
+[build]
+language = "rust"
+entry = "src/lib.rs"
+
+[deploy]
+# platform = "did:plc:your-platform"

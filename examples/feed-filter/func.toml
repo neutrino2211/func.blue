@@ -1,0 +1,14 @@
+[function]
+name = "feed-filter"
+description = "Event-driven post filtering triggered by ATProto events"
+
+[capabilities]
+atproto = ["resolveHandle", "getRecord"]
+kv = { maxBytes = 10240 }
+
+[build]
+language = "rust"
+entry = "src/lib.rs"
+
+[deploy]
+# platform = "did:plc:your-platform"

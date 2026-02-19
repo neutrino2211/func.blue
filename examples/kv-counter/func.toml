@@ -1,0 +1,13 @@
+[function]
+name = "kv-counter"
+description = "A persistent counter using KV storage"
+
+[capabilities]
+kv = { maxBytes = 1024 }
+
+[build]
+language = "rust"
+entry = "src/lib.rs"
+
+[deploy]
+# platform = "did:plc:your-platform"

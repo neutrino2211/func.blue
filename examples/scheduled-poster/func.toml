@@ -1,0 +1,15 @@
+[function]
+name = "scheduled-poster"
+description = "Posts to Bluesky on a cron schedule"
+
+[capabilities]
+atproto = ["createRecord"]
+env = ["POST_TEXT"]
+nondeterministic = true
+
+[build]
+language = "rust"
+entry = "src/lib.rs"
+
+[deploy]
+# platform = "did:plc:your-platform"

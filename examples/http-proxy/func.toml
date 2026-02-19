@@ -1,0 +1,14 @@
+[function]
+name = "http-proxy"
+description = "Fetches data from an external API"
+
+[capabilities]
+http = ["api.github.com", "httpbin.org"]
+env = ["API_TOKEN"]
+
+[build]
+language = "rust"
+entry = "src/lib.rs"
+
+[deploy]
+# platform = "did:plc:your-platform"
