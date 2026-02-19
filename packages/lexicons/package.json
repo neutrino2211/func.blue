@@ -1,0 +1,27 @@
+{
+  "name": "@func.blue/lexicons",
+  "version": "0.1.0",
+  "description": "Lexicon schemas for func.blue",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./lexicons/*": "./lexicons/*"
+  },
+  "files": [
+    "dist",
+    "lexicons"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist *.tsbuildinfo",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

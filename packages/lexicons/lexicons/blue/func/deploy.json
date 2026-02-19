@@ -1,0 +1,62 @@
+{
+  "lexicon": 1,
+  "id": "blue.func.deploy",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A deployment binding linking a function definition to a platform",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["def", "platform", "createdAt"],
+        "properties": {
+          "def": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT URI of the blue.func.def record"
+          },
+          "platform": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the platform to deploy to"
+          },
+          "alias": {
+            "type": "string",
+            "description": "Optional alias for invoking the function",
+            "maxLength": 256
+          },
+          "config": {
+            "type": "ref",
+            "ref": "#deployConfig",
+            "description": "Optional deployment configuration overrides"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "deployConfig": {
+      "type": "object",
+      "description": "Deployment configuration overrides",
+      "properties": {
+        "memoryLimitBytes": {
+          "type": "integer",
+          "description": "Memory limit in bytes",
+          "minimum": 0
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "description": "Execution timeout in milliseconds",
+          "minimum": 0
+        },
+        "maxConcurrency": {
+          "type": "integer",
+          "description": "Maximum concurrent invocations",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

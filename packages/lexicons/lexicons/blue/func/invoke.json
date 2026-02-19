@@ -1,0 +1,90 @@
+{
+  "lexicon": 1,
+  "id": "blue.func.invoke",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "description": "Invoke a deployed function",
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["deploy"],
+          "properties": {
+            "deploy": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "AT URI of the blue.func.deploy record"
+            },
+            "input": {
+              "type": "unknown",
+              "description": "Input data to pass to the function"
+            }
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["output", "metrics"],
+          "properties": {
+            "output": {
+              "type": "unknown",
+              "description": "Output data from the function"
+            },
+            "metrics": {
+              "type": "ref",
+              "ref": "#invocationMetrics"
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "DeploymentNotFound",
+          "description": "The deployment does not exist or is not active on this platform"
+        },
+        {
+          "name": "DeploymentSuspended",
+          "description": "The deployment has been suspended"
+        },
+        {
+          "name": "ExecutionTimeout",
+          "description": "Function execution exceeded the time limit"
+        },
+        {
+          "name": "MemoryLimitExceeded",
+          "description": "Function execution exceeded the memory limit"
+        },
+        {
+          "name": "FunctionPanic",
+          "description": "Function panicked during execution"
+        },
+        {
+          "name": "CapabilityDenied",
+          "description": "Function attempted to use a capability it does not have"
+        },
+        {
+          "name": "RateLimitExceeded",
+          "description": "Too many invocations"
+        }
+      ]
+    },
+    "invocationMetrics": {
+      "type": "object",
+      "description": "Metrics from the function invocation",
+      "required": ["durationMs"],
+      "properties": {
+        "durationMs": {
+          "type": "integer",
+          "description": "Execution duration in milliseconds"
+        },
+        "memoryBytes": {
+          "type": "integer",
+          "description": "Peak memory usage in bytes"
+        }
+      }
+    }
+  }
+}

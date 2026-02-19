@@ -1,0 +1,71 @@
+{
+  "lexicon": 1,
+  "id": "blue.func.deployment",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "Platform confirmation that a function deployment has been accepted",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["deploy", "status", "createdAt"],
+        "properties": {
+          "deploy": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT URI of the blue.func.deploy record being confirmed"
+          },
+          "status": {
+            "type": "string",
+            "knownValues": ["active", "suspended", "rejected"],
+            "description": "Current deployment status"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Reason for current status (especially if rejected or suspended)",
+            "maxLength": 10000
+          },
+          "wasmCid": {
+            "type": "string",
+            "description": "CID of the cached WASM blob"
+          },
+          "effectiveCapabilities": {
+            "type": "unknown",
+            "description": "Actual capabilities granted (may be subset of requested)"
+          },
+          "effectiveLimits": {
+            "type": "ref",
+            "ref": "#effectiveLimits",
+            "description": "Actual resource limits applied"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "effectiveLimits": {
+      "type": "object",
+      "description": "Effective resource limits for the deployment",
+      "properties": {
+        "memoryLimitBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxConcurrency": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "lexicon": 1,
+  "id": "blue.func.schedule",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A schedule that triggers function invocation on a cron schedule",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["deploy", "cron", "createdAt"],
+        "properties": {
+          "deploy": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT URI of the blue.func.deploy record"
+          },
+          "cron": {
+            "type": "string",
+            "description": "Cron expression (e.g., '0 * * * *' for hourly)",
+            "maxLength": 256
+          },
+          "timezone": {
+            "type": "string",
+            "description": "IANA timezone (e.g., 'America/New_York')",
+            "default": "UTC",
+            "maxLength": 64
+          },
+          "input": {
+            "type": "unknown",
+            "description": "Static input to pass to the function on each invocation"
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the schedule is active"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

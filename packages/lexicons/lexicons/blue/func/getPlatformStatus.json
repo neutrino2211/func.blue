@@ -1,0 +1,87 @@
+{
+  "lexicon": 1,
+  "id": "blue.func.getPlatformStatus",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Get the status of a deployment on this platform",
+      "parameters": {
+        "type": "params",
+        "required": ["deploy"],
+        "properties": {
+          "deploy": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT URI of the blue.func.deploy record"
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": {
+              "type": "string",
+              "knownValues": ["active", "suspended", "rejected", "pending", "unknown"],
+              "description": "Current deployment status"
+            },
+            "deployment": {
+              "type": "string",
+              "format": "at-uri",
+              "description": "AT URI of the platform's blue.func.deployment record"
+            },
+            "reason": {
+              "type": "string",
+              "description": "Reason for current status"
+            },
+            "effectiveLimits": {
+              "type": "ref",
+              "ref": "#effectiveLimits"
+            },
+            "stats": {
+              "type": "ref",
+              "ref": "#deploymentStats"
+            }
+          }
+        }
+      }
+    },
+    "effectiveLimits": {
+      "type": "object",
+      "properties": {
+        "memoryLimitBytes": {
+          "type": "integer"
+        },
+        "timeoutMs": {
+          "type": "integer"
+        },
+        "maxConcurrency": {
+          "type": "integer"
+        }
+      }
+    },
+    "deploymentStats": {
+      "type": "object",
+      "description": "Statistics for the deployment",
+      "properties": {
+        "totalInvocations": {
+          "type": "integer"
+        },
+        "successfulInvocations": {
+          "type": "integer"
+        },
+        "failedInvocations": {
+          "type": "integer"
+        },
+        "avgDurationMs": {
+          "type": "number"
+        },
+        "kvBytesUsed": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

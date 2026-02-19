@@ -1,0 +1,66 @@
+{
+  "lexicon": 1,
+  "id": "blue.func.subscription",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "An event subscription that triggers function invocation",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["deploy", "filter", "createdAt"],
+        "properties": {
+          "deploy": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT URI of the blue.func.deploy record"
+          },
+          "filter": {
+            "type": "ref",
+            "ref": "#eventFilter",
+            "description": "Filter criteria for events"
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the subscription is active"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "eventFilter": {
+      "type": "object",
+      "description": "Filter criteria for event subscriptions",
+      "required": ["collections"],
+      "properties": {
+        "collections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "NSID patterns of collections to watch (e.g., 'app.bsky.feed.post')"
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "knownValues": ["create", "update", "delete"]
+          },
+          "description": "Operations to trigger on"
+        },
+        "repos": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "did"
+          },
+          "description": "Specific repos to watch (empty means all)"
+        }
+      }
+    }
+  }
+}

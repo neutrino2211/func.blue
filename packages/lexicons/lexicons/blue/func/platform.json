@@ -1,0 +1,131 @@
+{
+  "lexicon": 1,
+  "id": "blue.func.platform",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A platform advertisement declaring available capabilities and limits",
+      "key": "self",
+      "record": {
+        "type": "object",
+        "required": ["endpoint", "capabilities", "limits", "createdAt"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Human-readable platform name",
+            "maxLength": 256
+          },
+          "description": {
+            "type": "string",
+            "description": "Platform description",
+            "maxLength": 10000
+          },
+          "endpoint": {
+            "type": "string",
+            "format": "uri",
+            "description": "XRPC endpoint URL for this platform"
+          },
+          "capabilities": {
+            "type": "ref",
+            "ref": "#platformCapabilities",
+            "description": "Capabilities this platform supports"
+          },
+          "limits": {
+            "type": "ref",
+            "ref": "#platformLimits",
+            "description": "Resource limits this platform enforces"
+          },
+          "pricing": {
+            "type": "ref",
+            "ref": "#platformPricing",
+            "description": "Optional pricing information"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "platformCapabilities": {
+      "type": "object",
+      "description": "Capabilities supported by the platform",
+      "properties": {
+        "http": {
+          "type": "boolean",
+          "description": "Whether HTTP capability is available"
+        },
+        "kv": {
+          "type": "boolean",
+          "description": "Whether KV storage capability is available"
+        },
+        "atproto": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "ATProto operations supported"
+        },
+        "nondeterministic": {
+          "type": "boolean",
+          "description": "Whether nondeterministic operations are allowed"
+        },
+        "subscriptions": {
+          "type": "boolean",
+          "description": "Whether event subscriptions are supported"
+        },
+        "schedules": {
+          "type": "boolean",
+          "description": "Whether scheduled invocations are supported"
+        }
+      }
+    },
+    "platformLimits": {
+      "type": "object",
+      "description": "Resource limits enforced by the platform",
+      "properties": {
+        "maxMemoryBytes": {
+          "type": "integer",
+          "description": "Maximum memory per invocation",
+          "minimum": 0
+        },
+        "maxTimeoutMs": {
+          "type": "integer",
+          "description": "Maximum execution timeout",
+          "minimum": 0
+        },
+        "maxWasmBytes": {
+          "type": "integer",
+          "description": "Maximum WASM blob size",
+          "minimum": 0
+        },
+        "maxKvBytes": {
+          "type": "integer",
+          "description": "Maximum KV storage per deployment",
+          "minimum": 0
+        },
+        "maxConcurrency": {
+          "type": "integer",
+          "description": "Maximum concurrent invocations per deployment",
+          "minimum": 1
+        }
+      }
+    },
+    "platformPricing": {
+      "type": "object",
+      "description": "Pricing information for the platform",
+      "properties": {
+        "model": {
+          "type": "string",
+          "knownValues": ["free", "per-invocation", "subscription", "x402"],
+          "description": "Pricing model"
+        },
+        "details": {
+          "type": "string",
+          "description": "Human-readable pricing details",
+          "maxLength": 10000
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "lexicon": 1,
+  "id": "blue.func.def",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A function definition stored in the user's repository",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["name", "wasmCid", "capabilities", "createdAt"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Human-readable name for the function",
+            "maxLength": 256
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of what the function does",
+            "maxLength": 10000
+          },
+          "wasmCid": {
+            "type": "string",
+            "description": "CID of the WASM blob stored in the user's PDS"
+          },
+          "capabilities": {
+            "type": "ref",
+            "ref": "#capabilities",
+            "description": "Capabilities required by this function"
+          },
+          "inputSchema": {
+            "type": "unknown",
+            "description": "Optional JSON schema describing expected input"
+          },
+          "outputSchema": {
+            "type": "unknown",
+            "description": "Optional JSON schema describing expected output"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "description": "Capability declarations for a function",
+      "properties": {
+        "http": {
+          "type": "ref",
+          "ref": "#httpCapability"
+        },
+        "kv": {
+          "type": "ref",
+          "ref": "#kvCapability"
+        },
+        "atproto": {
+          "type": "ref",
+          "ref": "#atprotoCapability"
+        },
+        "env": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Environment variable names the function needs access to"
+        },
+        "nondeterministic": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether the function requires access to clock or random"
+        }
+      }
+    },
+    "httpCapability": {
+      "type": "object",
+      "description": "HTTP capability configuration",
+      "properties": {
+        "allowedHosts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Hostnames the function may make HTTP requests to"
+        }
+      }
+    },
+    "kvCapability": {
+      "type": "object",
+      "description": "KV storage capability configuration",
+      "properties": {
+        "maxBytes": {
+          "type": "integer",
+          "description": "Maximum storage bytes requested",
+          "minimum": 0
+        }
+      }
+    },
+    "atprotoCapability": {
+      "type": "object",
+      "description": "ATProto capability configuration",
+      "properties": {
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "knownValues": [
+              "resolveHandle",
+              "verifySignature",
+              "createRecord",
+              "getRecord",
+              "listRecords",
+              "deleteRecord"
+            ]
+          },
+          "description": "ATProto operations the function may perform"
+        }
+      }
+    }
+  }
+}
