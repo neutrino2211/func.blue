@@ -1,0 +1,17 @@
+{
+  "name": "@func.blue/sdk-assemblyscript",
+  "version": "0.1.0",
+  "description": "AssemblyScript SDK for func.blue functions",
+  "main": "./assembly/index.ts",
+  "types": "./assembly/index.ts",
+  "files": [
+    "assembly"
+  ],
+  "scripts": {
+    "build": "echo 'SDK is source-only'",
+    "test": "echo 'No tests yet'"
+  },
+  "peerDependencies": {
+    "assemblyscript": "^0.27.0"
+  }
+}
