@@ -1,0 +1,45 @@
+[package]
+name = "wasmtime-napi"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "NAPI bindings for wasmtime WASM runtime"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# NAPI bindings
+napi = { version = "2.16", default-features = false, features = ["napi8", "serde-json", "async", "tokio_rt"] }
+napi-derive = "2.16"
+
+# Wasmtime
+wasmtime = { version = "27", default-features = false, features = ["cranelift", "async", "runtime", "component-model"] }
+wasmtime-wasi = { version = "27" }
+
+# Async runtime
+tokio = { version = "1.41", features = ["full"] }
+
+# HTTP client for outbound requests
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error handling
+thiserror = "2.0"
+anyhow = "1.0"
+
+# Tracing/logging
+tracing = "0.1"
+
+# Async utilities
+futures = "0.3"
+
+[build-dependencies]
+napi-build = "2.1"
+
+[profile.release]
+lto = true
+opt-level = 3
