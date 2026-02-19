@@ -1,0 +1,30 @@
+{
+  "name": "func.blue",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Decentralized WASM execution platform for the AT Protocol",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/func-blue/func.blue.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.6.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}
