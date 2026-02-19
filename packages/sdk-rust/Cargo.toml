@@ -1,0 +1,20 @@
+[package]
+name = "blue-func-sdk"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "SDK for writing func.blue functions in Rust"
+repository = "https://github.com/func-blue/func.blue"
+keywords = ["wasm", "serverless", "atproto", "func-blue"]
+categories = ["wasm", "development-tools"]
+
+[dependencies]
+blue-func-sdk-macros = { path = "blue_func_sdk_macros", version = "0.1.0" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[features]
+default = []
+
+[lib]
+crate-type = ["rlib"]
